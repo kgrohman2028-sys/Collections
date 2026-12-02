@@ -8,9 +8,9 @@ import java.util.NoSuchElementException;
  */
 public class MyLinkedList<E> {
     
-    private int length;
-    private Node head;
-    private Node tail;
+    protected int length;
+    protected Node head;
+    protected Node tail;
 
     /**
      * Constructor for objects of class LinkedList.
@@ -138,7 +138,7 @@ public class MyLinkedList<E> {
         return temp;
     }
     
-    private class Node<E>{
+    protected class Node<E>{
         private E element;
         private Node next;
         

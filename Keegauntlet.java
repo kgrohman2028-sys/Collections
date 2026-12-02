@@ -293,8 +293,6 @@ public class Keegauntlet
         } catch (Exception e) {
             System.out.println("empty");
         }
-        
-        try {
             MyRobustLinkedList q = new MyRobustLinkedList<Integer>();
             q.addHead(2);
             q.addTail(3);
@@ -304,16 +302,12 @@ public class Keegauntlet
             System.out.println(q.removeHead() == (Integer) 0);
             System.out.println(q);
             System.out.println(q.toString().equals("1, 2, 3, 4"));
-        } catch (Exception e) {
-            System.out.println("full");
-        }
-        
-        try {
-            MyRobustLinkedList q = new MyRobustLinkedList<Integer>();
+            q = new MyRobustLinkedList<Integer>();
             q.add(1);
             q.add(2);
             q.add(3);
             System.out.println(q.toString().equals("1, 2, 3"));
+            System.out.println(q.size());
             q.remove(2);
             System.out.println(q.toString().equals("1, 2"));
             q.add(3);
@@ -330,8 +324,21 @@ public class Keegauntlet
             System.out.println( "get" + (q.get(0) == (Integer) 1));
             System.out.println(q.get(1) == (Integer) 2);
             System.out.println(q.get(3) == (Integer) 4);
-        } catch (Exception e) {
-            System.out.println("full");
-        }
+    }
+    
+    public static void testRLL2() {
+        MyRobustLinkedList<ShowCharacter> ll = CharacterDatabase.buildListDatabase();
+        System.out.println(ll);
+        ShowCharacter fred = new ShowCharacter("Fred", "Flintstone", "The Flintstones", "Alan Reed");
+        ShowCharacter jim = new ShowCharacter("Jim", "Flintstone", "The Flintstones", "Alan Reed");
+        ShowCharacter wilma = new ShowCharacter("Wilma", "Flintstone", "The Flintstones", "Jean Vander Pyl");
+        System.out.println(ll.indexOf(fred));
+        System.out.println(ll.indexOf(jim)== -1);
+        ll.add(new ShowCharacter("Wilma", "Flintstone", "The Flintstones", "Jean Vander Pyl"));
+        System.out.println(ll.lastIndexOf(wilma)== 10);
+        System.out.println(ll.remove(wilma));
+        System.out.println(ll.remove(wilma));
+        System.out.println(ll.indexOf(wilma)== -1);
+        
     }
 }
