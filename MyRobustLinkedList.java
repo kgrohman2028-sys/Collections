@@ -6,7 +6,7 @@ import java.util.NoSuchElementException;
  * @author (your name)
  * @version (a version number or a date)
  */
-public class MyRobustLinkedList<E> extends MyLinkedList{
+public class MyRobustLinkedList<E extends Comparable<E>> extends MyLinkedList {
 
     /**
      * Constructor for objects of class LinkedList.
@@ -43,7 +43,7 @@ public class MyRobustLinkedList<E> extends MyLinkedList{
                     node = node.getNext();
                 }
                 length++;
-                node.setNext(new Node(element, node.getNext()));
+                node.setNext(new Node(element, node.getNext(), node));
             }
         }
     }
@@ -88,6 +88,7 @@ public class MyRobustLinkedList<E> extends MyLinkedList{
                 Node setNode = new Node(element, node.getNext().getNext());
                 node.getNext().setNext(null);
                 node.setNext(setNode);
+                node.getNext().setPrev(node);
             }  
         }
     }
@@ -104,6 +105,7 @@ public class MyRobustLinkedList<E> extends MyLinkedList{
             throw new IndexOutOfBoundsException();
         } else {
             if(index == 0) {
+                super.head.getNext().setPrev(null);
                  return (E) super.removeHead();
             } else {
                 Node node = super.head;
@@ -113,11 +115,15 @@ public class MyRobustLinkedList<E> extends MyLinkedList{
                 Node remNode = node.getNext();
                 E tempEle = (E) remNode.getElement();
                 node.setNext(remNode.getNext());
+                if(node.getNext() != null){
+                    node.getNext().setPrev(node);
+                }
                 super.length--;
                 if(index == super.length){
                      super.tail = node;
                 }
                 remNode.setNext(null);
+                remNode.setPrev(null);
                 return tempEle;
             }
         }    

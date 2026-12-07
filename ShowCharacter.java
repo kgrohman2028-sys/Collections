@@ -5,7 +5,7 @@
  * @author Mr. Murphy
  * @version December 2025
  */
-public class ShowCharacter implements Comparable 
+public class ShowCharacter implements Comparable<ShowCharacter>
 {
     private String firstName;
     private String lastName;
@@ -40,10 +40,21 @@ public class ShowCharacter implements Comparable
     public boolean equals(Object other) {
         return other.toString().equals(this.toString());
     }
-    @Override
-    public int compareTo(Object other) {
-        
-        return 0;
+    public String getLastName() {
+        return lastName;    
+    }
+    public String getFirstName() {
+        return firstName;    
+    }
+    
+    
+    @Override 
+    public int compareTo(ShowCharacter other) {
+        if(this.lastName.compareTo(other.getLastName()) == 0){
+            return this.lastName.compareTo(other.getLastName());
+        } else {
+            return this.lastName.compareTo(other.getLastName());
+        }
     }
     
 }
