@@ -50,9 +50,7 @@ public class ShowCharacter implements Comparable<ShowCharacter>
     
     @Override 
     public int compareTo(ShowCharacter other) {
-        System.out.println("last" + this.lastName.compareTo(other.getLastName()));
         if(this.lastName.compareTo(other.getLastName()) == 0){
-            System.out.println("fist" + this.firstName.compareTo(other.getFirstName()));
             return this.firstName.compareTo(other.getFirstName());
         } else {
             return this.lastName.compareTo(other.getLastName());
