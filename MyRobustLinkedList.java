@@ -94,7 +94,7 @@ public class MyRobustLinkedList<E extends Comparable<E>> extends MyLinkedList {
     }
     
     /**
-     *  Removes and returns element at specified index.
+     * Removes and returns element at specified index.
      *
      * @param index index to remove from.
      * @return the element removed at the selected index.
@@ -181,12 +181,18 @@ public class MyRobustLinkedList<E extends Comparable<E>> extends MyLinkedList {
         }
     }
     
+    /**
+     * Inserts element in sorted order.
+     *
+     * @param element element to be added.
+     * @precondition the list is sorted.
+     */
     public void insertSorted(E element) {
-        if (element.compareTo(get(0)) < 0) {
+        if (size() != 0 && element.compareTo(get(0)) < 0) {
             add(0, element);
         } else {
-            for (int i = 1; i < size(); i++) {
-                if(element.compareTo(get(i-1)) >= 0){
+            for (int i = 1; i < size()-1; i++) {
+                if(element.compareTo(get(i-1)) >= 0 && element.compareTo(get(i+1)) <= 0){
                     add(i, element);
                     return;
                 }

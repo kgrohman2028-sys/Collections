@@ -327,18 +327,40 @@ public class Keegauntlet
     }
     
     public static void testRLL2() {
-        MyRobustLinkedList<ShowCharacter> ll = CharacterDatabase.buildListDatabase();
+        MyRobustLinkedList<ShowCharacter> ll =new MyRobustLinkedList<ShowCharacter>();
         System.out.println(ll);
-        ShowCharacter fred = new ShowCharacter("Fred", "Flintstone", "The Flintstones", "Alan Reed");
-        ShowCharacter jim = new ShowCharacter("Jim", "Flintstone", "The Flintstones", "Alan Reed");
-        ShowCharacter wilma = new ShowCharacter("Wilma", "Flintstone", "The Flintstones", "Jean Vander Pyl");
-        System.out.println(ll.indexOf(fred));
-        System.out.println(ll.indexOf(jim)== -1);
-        ll.add(new ShowCharacter("Wilma", "Flintstone", "The Flintstones", "Jean Vander Pyl"));
-        System.out.println(ll.lastIndexOf(wilma)== 10);
-        System.out.println(ll.remove(wilma));
-        System.out.println(ll.remove(wilma));
-        System.out.println(ll.indexOf(wilma)== -1);
-        
+        ll.insertSorted(new ShowCharacter("Fred", "Flintstone", "The Flintstones", "Alan Reed"));
+        ll.insertSorted(new ShowCharacter("Jim", "Flintstone", "The Flintstones", "Alan Reed"));
+        System.out.println(ll);  
+        ll.insertSorted(new ShowCharacter("Wilma", "Flintstone", "The Flintstones", "Jean Vander Pyl"));
+        System.out.println(ll);  
+        ll.insertSorted(new ShowCharacter("Wilma", "Flintstone", "The Flintstones", "Jean Vander Pyl"));
+        ll.insertSorted(new ShowCharacter("A", "A", "The Flintstones", "Jean Vander Pyl"));
+        ll.insertSorted(new ShowCharacter("A", "A", "The Flintstones", "Jean Vander Pyl"));
+        System.out.println(ll);  
+        ll.insertSorted(new ShowCharacter("Z", "Z", "The Flintstones", "Jean Vander Pyl"));
+        ll.insertSorted(new ShowCharacter("Z", "Z", "The Flintstones", "Jean Vander Pyl"));
+        System.out.println(ll);  
+        ll.insertSorted(new ShowCharacter("Wilma", "Flintstone", "The Flintstones", "Jean Vander Pyl"));
+                System.out.println(ll);  
+        ll.insertSorted(new ShowCharacter("K", "K", "The Flintstones", "Jean Vander Pyl"));
+                ll.insertSorted(new ShowCharacter("K", "K", "The Flintstones", "Jean Vander Pyl"));
+                System.out.println(ll);  
+        System.out.println(ll);
+    }
+    
+    public static void testRLL3() {
+        MyRobustLinkedList<ShowCharacter> ll =new MyRobustLinkedList<ShowCharacter>();
+        System.out.println(ll);
+        ll.insertSorted(new ShowCharacter("Fred", "Flintstone", "The Flintstones", "Alan Reed"));
+        ll.insertSorted(new ShowCharacter("Jim", "Flintstone", "The Flintstones", "Alan Reed"));
+        System.out.println(ll);  
+        ll.insertSorted(new ShowCharacter("Wilma", "Flintstone", "The Flintstones", "Jean Vander Pyl"));
+        System.out.println(ll);  
+        ShowCharacter wilma = new ShowCharacter("Wilma", "Flintstone", "The Flintstones", "Jean Vander Pyl"); 
+        System.out.println("wj" + wilma.compareTo(new ShowCharacter("Jim", "Flintstone", "The Flintstones", "Alan Reed")));
+        System.out.println("wf" + wilma.compareTo(new ShowCharacter("Fred", "Flintstone", "The Flintstones", "Alan Reed")));
+        ll.insertSorted(new ShowCharacter("Wilma", "Flintstone", "The Flintstones", "Jean Vander Pyl"));
+        System.out.println(ll);  
     }
 }
