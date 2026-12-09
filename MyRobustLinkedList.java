@@ -192,7 +192,7 @@ public class MyRobustLinkedList<E extends Comparable<E>> extends MyLinkedList {
             add(0, element);
         } else {
             for (int i = 1; i < size()-1; i++) {
-                if(element.compareTo(get(i-1)) >= 0 && element.compareTo(get(i+1)) <= 0){
+                if(element.compareTo(get(i-1)) >= 0 && element.compareTo(get(i)) <= 0){
                     add(i, element);
                     return;
                 }
