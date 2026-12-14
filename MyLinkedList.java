@@ -8,9 +8,9 @@ import java.util.NoSuchElementException;
  */
 public class MyLinkedList<E> {
     
-    protected int length;
-    protected Node head;
-    protected Node tail;
+    private int length;
+    private Node<E> head;
+    private Node<E> tail;
 
     /**
      * Constructor for objects of class LinkedList.
@@ -141,32 +141,25 @@ public class MyLinkedList<E> {
     protected class Node<E>{
         private E element;
         private Node next;
-        private Node prev;
         
         public Node(E aelement, Node node) {        // initialise instance variables
-            element = aelement;
+            element = (E) aelement;
             next = node;
         }
         
         public Node(E aelement, Node node, Node pre) {        // initialise instance variables
-            element = aelement;
+            element = (E) aelement;
             next = node;
-            pre = prev;
         }
 
         public Node getNext() {
             // put your code here
             return next;
         }
-        
-        public Node getPrev() {
-            // put your code here
-            return prev;
-        }
     
         public E getElement() {
             // put your code here
-            return element;
+            return (E) element;
         }
     
         public void setElement(E aelement) {
@@ -175,9 +168,6 @@ public class MyLinkedList<E> {
     
         public void setNext(Node node) {
             next = node;
-        }
-        public void setPrev(Node node) {
-            prev = node;
         }
     }
 }

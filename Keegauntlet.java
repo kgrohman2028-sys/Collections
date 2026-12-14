@@ -299,7 +299,7 @@ public class Keegauntlet
             q.addTail(4);
             q.addHead(1);
             q.addHead(0);
-            System.out.println(q.removeHead() == (Integer) 0);
+            System.out.println(q.removeHead() == 0);
             System.out.println(q);
             System.out.println(q.toString().equals("1, 2, 3, 4"));
             q = new MyRobustLinkedList<Integer>();
@@ -321,9 +321,12 @@ public class Keegauntlet
             q.add(1,2);
             System.out.println(q.toString());
             System.out.println(q.toString().equals("1, 2, 3, 4"));
-            System.out.println( "get" + (q.get(0) == (Integer) 1));
-            System.out.println(q.get(1) == (Integer) 2);
-            System.out.println(q.get(3) == (Integer) 4);
+            System.out.println( "get" + (q.getHead() ==  1));
+            Integer a = 4;
+            int b = 6;
+            System.out.print(a == b);
+            System.out.println(q.get(1) ==  2);
+            System.out.println(q.get(3) ==  4);
     }
     
     public static void testRLL2() {
@@ -362,5 +365,9 @@ public class Keegauntlet
         System.out.println("wf" + wilma.compareTo(new ShowCharacter("Fred", "Flintstone", "The Flintstones", "Alan Reed")));
         ll.insertSorted(new ShowCharacter("Wilma", "Flintstone", "The Flintstones", "Jean Vander Pyl"));
         System.out.println(ll);  
+    }
+    
+    public static void testLL2() {
+        
     }
 }

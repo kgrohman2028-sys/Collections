@@ -38,7 +38,7 @@ public class ShowCharacter implements Comparable<ShowCharacter>
     
     @Override
     public boolean equals(Object other) {
-        return other.toString().equals(this.toString());
+            return other != null && other.toString().equals(this.toString());
     }
     public String getLastName() {
         return lastName;    
@@ -50,10 +50,14 @@ public class ShowCharacter implements Comparable<ShowCharacter>
     
     @Override 
     public int compareTo(ShowCharacter other) {
-        if(this.lastName.compareTo(other.getLastName()) == 0){
-            return this.firstName.compareTo(other.getFirstName());
+        if (other == null){
+            throw new NullPointerException();
         } else {
-            return this.lastName.compareTo(other.getLastName());
+            if (this.lastName.compareTo(other.getLastName()) == 0){
+                return this.firstName.compareTo(other.getFirstName());
+            } else {
+                return this.lastName.compareTo(other.getLastName());
+            }
         }
     }
     
