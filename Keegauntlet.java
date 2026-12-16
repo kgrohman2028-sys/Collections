@@ -281,19 +281,19 @@ public class Keegauntlet
     public static void testRLL() {
         // put your code here
         try {
-            MyRobustLinkedList q = new MyRobustLinkedList<Integer>();
+            MyRobustLinkedList<Integer> q = new MyRobustLinkedList<Integer>();
             q.removeHead();
         } catch (Exception e) {
             System.out.println("empty");
         }
         
         try {
-            MyRobustLinkedList q = new MyRobustLinkedList<Integer>();
+            MyRobustLinkedList<Integer> q = new MyRobustLinkedList<Integer>();
             q.getHead();
         } catch (Exception e) {
             System.out.println("empty");
         }
-            MyRobustLinkedList q = new MyRobustLinkedList<Integer>();
+            MyRobustLinkedList<Integer> q = new MyRobustLinkedList<Integer>();
             q.addHead(2);
             q.addTail(3);
             q.addTail(4);

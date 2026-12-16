@@ -36,9 +36,8 @@ public class ShowCharacter implements Comparable<ShowCharacter>
         return firstName + " " + lastName + " in " + showTitle + ", played by " + actorName;
     }
     
-    @Override
-    public boolean equals(Object other) {
-            return other != null && other.toString().equals(this.toString());
+    public boolean equals(ShowCharacter other) {
+            return other != null && other.getFirstName().equals(this.firstName) && other.getLastName().equals(this.lastName) ;
     }
     public String getLastName() {
         return lastName;    

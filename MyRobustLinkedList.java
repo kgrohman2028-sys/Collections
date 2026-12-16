@@ -108,12 +108,13 @@ public class MyRobustLinkedList<E extends Comparable<E>> {
      * @return the element removed at the selected index.
      */
     public E remove(int index) {
-        if (index < 0 || index > size()) {
-            System.out.println(index);
+        if (index < 0 || index >= size()) {
             throw new IndexOutOfBoundsException();
         } else {
             if(index == 0) {
-                head.getNext().setPrev(null);
+                if (head.getNext() != null) {
+                    head.getNext().setPrev(null);
+                }
                  return (E) removeHead();
             } else {
                 Node node = head;
@@ -127,7 +128,7 @@ public class MyRobustLinkedList<E extends Comparable<E>> {
                     node.getNext().setPrev(node);
                 }
                 length--;
-                if(index == length){
+                if (index == length) {
                      tail = node;
                 }
                 remNode.setNext(null);
@@ -222,6 +223,7 @@ public class MyRobustLinkedList<E extends Comparable<E>> {
             head = node;
         } else {
             Node node = new Node<E>(element, head, null);
+            head.setPrev(node);
             head = node;
         }
         length++;
@@ -327,13 +329,13 @@ public class MyRobustLinkedList<E extends Comparable<E>> {
     
     private class Node<E>{
         private E element;
-        private Node next;
-        private Node prev;
+        private Node<E> next;
+        private Node<E> prev;
         
         private Node(E aelement, Node node, Node pre) {        // initialise instance variables
             element = (E) aelement;
             next = node;
-            pre = prev;
+            prev = pre;
         }
 
         private Node getNext() {
